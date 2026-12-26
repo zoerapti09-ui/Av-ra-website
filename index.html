@@ -4,85 +4,107 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#F5EFE5">
+  <meta name="theme-color" content="#F7F4EE">
+
   <title>AVÉRA AI — Intelligence for Human Flourishing</title>
   <meta name="description" content="Thoughtful AI tools for psychology professionals.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --cream: #F5EFE5;
+      --cream: #F7F4EE;
       --burgundy: #652B32;
-      --rose: #A66A68;
-      --taupe: #C8B7A7;
       --ink: #413330;
+      --muted: #81736D;
+      --line: #DED6CC;
+      --white: #FCFBF8;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
       background: var(--cream);
-      color: var(--burgundy);
+      color: var(--ink);
       font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 86%);
+      margin: 0 auto;
     }
 
     header {
-      min-height: 92px;
-      padding: 22px 8%;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      min-height: 88px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(101,43,50,.15);
     }
 
     .brand {
+      color: var(--burgundy);
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 30px;
-      letter-spacing: 3px;
+      font-size: 29px;
+      letter-spacing: 2px;
+      text-decoration: none;
     }
 
     .brand span {
       font-family: 'DM Sans', sans-serif;
-      font-size: 11px;
+      font-size: 10px;
       letter-spacing: 2px;
       margin-left: 5px;
     }
 
-    nav { display: flex; gap: 30px; }
+    nav {
+      display: flex;
+      gap: 34px;
+    }
 
     nav a {
-      color: var(--burgundy);
-      text-decoration: none;
+      color: var(--ink);
       font-size: 11px;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.2px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: var(--burgundy);
     }
 
     .hero {
-      min-height: 650px;
-      padding: 110px 20px 120px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
+      padding: 125px 0 135px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .ornament {
-      font-family: Georgia, serif;
-      font-size: 52px;
-      color: var(--rose);
-      margin-bottom: 25px;
+    .hero-inner {
+      max-width: 850px;
     }
 
     .eyebrow {
+      color: var(--burgundy);
       font-size: 10px;
-      letter-spacing: 4px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
-      margin-bottom: 25px;
     }
 
     h1, h2, h3 {
@@ -91,157 +113,259 @@
     }
 
     h1 {
-      font-size: clamp(48px, 7vw, 82px);
+      max-width: 780px;
+      margin: 28px 0;
+      color: var(--burgundy);
+      font-size: clamp(52px, 7vw, 82px);
       line-height: 1.12;
-      max-width: 850px;
-      margin: 0;
+      letter-spacing: -1.5px;
     }
 
-    .hero p {
-      max-width: 570px;
-      color: var(--ink);
+    .hero-description {
+      max-width: 590px;
+      margin: 0;
+      color: var(--muted);
       font-size: 15px;
       line-height: 1.9;
-      margin: 30px 0;
     }
 
-    .button {
+    .hero-link {
       display: inline-block;
-      padding: 17px 32px;
-      background: var(--burgundy);
-      color: var(--cream);
+      margin-top: 38px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--burgundy);
+      color: var(--burgundy);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
       text-decoration: none;
-      font-size: 10px;
-      letter-spacing: 2px;
-      transition: background .2s ease;
     }
 
-    .button:hover { background: var(--rose); }
+    .hero-link:hover {
+      opacity: .65;
+    }
 
     .about {
-      padding: 105px 10%;
-      text-align: center;
-      background: #EDE3D7;
+      padding: 105px 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
     }
 
-    .about h2, .tools h2 {
-      font-size: clamp(34px, 5vw, 48px);
-      margin: 15px auto 25px;
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 90px;
+      align-items: start;
     }
 
-    .about p {
-      max-width: 680px;
-      margin: auto;
-      color: var(--ink);
-      line-height: 2;
+    h2 {
+      margin: 0;
+      color: var(--burgundy);
+      font-size: clamp(36px, 4vw, 49px);
+      line-height: 1.2;
+    }
+
+    .about-copy {
+      max-width: 600px;
+      color: var(--muted);
       font-size: 14px;
+      line-height: 2;
     }
 
     .tools {
-      padding: 105px 8%;
-      text-align: center;
+      padding: 105px 0 120px;
     }
 
-    .tool-card {
-      max-width: 680px;
-      margin: 45px auto 0;
-      padding: 55px 35px;
-      border: 1px solid var(--taupe);
-      background: rgba(255,255,255,.25);
+    .tools-heading {
+      max-width: 650px;
+      margin-bottom: 55px;
     }
 
-    .tool-card h3 {
-      font-size: 30px;
-      margin: 12px 0;
+    .tools-heading h2 {
+      margin-top: 18px;
     }
 
-    .tool-card p {
-      max-width: 470px;
-      margin: 15px auto;
-      color: var(--ink);
-      line-height: 1.9;
-      font-size: 14px;
+    .tool-row {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr auto;
+      gap: 35px;
+      align-items: center;
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
     }
 
-    .coming {
+    .tool-number {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .tool-row h3 {
+      margin: 0;
+      color: var(--burgundy);
+      font-size: 27px;
+    }
+
+    .tool-row p {
+      max-width: 420px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .tool-status {
+      color: var(--muted);
       font-size: 10px;
-      letter-spacing: 2px;
+      letter-spacing: 1.3px;
       text-transform: uppercase;
-      color: var(--rose);
-      margin-top: 25px;
+      white-space: nowrap;
     }
 
     footer {
-      border-top: 1px solid rgba(101,43,50,.15);
-      text-align: center;
-      padding: 35px 20px;
-      font-size: 10px;
-      letter-spacing: 2px;
+      padding: 30px 0;
+      border-top: 1px solid var(--line);
     }
 
-    @media(max-width:600px) {
-      header { padding: 20px 5%; }
-      .brand { font-size: 23px; }
-      nav { gap: 13px; }
-      nav a { font-size: 9px; }
-      .hero { min-height: 550px; padding: 80px 20px; }
-      .tool-card { padding: 35px 20px; }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1.2px;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        width: 88%;
+      }
+
+      .header-inner {
+        min-height: 76px;
+      }
+
+      nav {
+        gap: 15px;
+      }
+
+      nav a {
+        font-size: 9px;
+        letter-spacing: .5px;
+      }
+
+      .brand {
+        font-size: 23px;
+      }
+
+      .hero {
+        padding: 95px 0 105px;
+      }
+
+      .section-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .about, .tools {
+        padding: 75px 0;
+      }
+
+      .tool-row {
+        grid-template-columns: 1fr;
+        gap: 13px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        line-height: 1.8;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <header>
-    <div class="brand">AVÉRA<span>AI</span></div>
-    <nav>
-      <a href="#about">ABOUT</a>
-      <a href="#tools">OUR TOOLS</a>
-    </nav>
+    <div class="container header-inner">
+      <a class="brand" href="#">AVÉRA<span>AI</span></a>
+
+      <nav>
+        <a href="#about">ABOUT</a>
+        <a href="#tools">OUR TOOLS</a>
+      </nav>
+    </div>
   </header>
 
   <main>
+
     <section class="hero">
-      <div class="ornament">✧</div>
-      <div class="eyebrow">INTELLIGENCE FOR HUMAN FLOURISHING</div>
-      <h1>Make room for what matters.</h1>
-      <p>
-        Thoughtful artificial intelligence designed to empower
-        psychology professionals, support their work and make
-        space for meaningful human connection.
-      </p>
-      <a class="button" href="#tools">DISCOVER AVÉRA AI</a>
+      <div class="container">
+        <div class="hero-inner">
+          <div class="eyebrow">Intelligence for Human Flourishing</div>
+
+          <h1>Make room for what matters.</h1>
+
+          <p class="hero-description">
+            Thoughtful artificial intelligence designed to empower
+            psychology professionals, support their work and make
+            space for meaningful human connection.
+          </p>
+
+          <a class="hero-link" href="#tools">
+            DISCOVER AVÉRA AI →
+          </a>
+        </div>
+      </div>
     </section>
 
     <section class="about" id="about">
-      <div class="eyebrow">OUR PHILOSOPHY</div>
-      <h2>Where science meets thoughtful innovation.</h2>
-      <p>
-        We believe technology should support human expertise,
-        never replace it. AVÉRA AI brings psychological knowledge
-        and intelligent tools together to help professionals
-        create meaningful resources and focus on what matters most:
-        people.
-      </p>
+      <div class="container section-grid">
+        <div>
+          <div class="eyebrow">Our philosophy</div>
+          <h2>Where science meets thoughtful innovation.</h2>
+        </div>
+
+        <p class="about-copy">
+          We believe technology should support human expertise,
+          never replace it. AVÉRA AI brings psychological knowledge
+          and intelligent tools together to help professionals
+          create meaningful resources and focus on what matters most:
+          people.
+        </p>
+      </div>
     </section>
 
     <section class="tools" id="tools">
-      <div class="eyebrow">A NEW WAY TO WORK</div>
-      <h2>Created with psychology in mind.</h2>
-      <div class="tool-card">
-        <div class="eyebrow">OUR FIRST TOOL</div>
-        <h3>Worksheet Creator</h3>
-        <p>
-          Create thoughtful, evidence-informed psychological
-          worksheets tailored to your professional needs and
-          the people you support.
-        </p>
-        <div class="coming">Coming soon</div>
+      <div class="container">
+        <div class="tools-heading">
+          <div class="eyebrow">A new way to work</div>
+          <h2>Created with psychology in mind.</h2>
+        </div>
+
+        <div class="tool-row">
+          <div class="tool-number">01 / FIRST TOOL</div>
+
+          <h3>Resource Creator</h3>
+
+          <p>
+            A developing workspace for creating thoughtful,
+            evidence-informed psychological resources
+            for professional practice.
+          </p>
+
+          <div class="tool-status">In development</div>
+        </div>
       </div>
     </section>
+
   </main>
 
   <footer>
-    AVÉRA AI · INTELLIGENCE FOR HUMAN FLOURISHING
+    <div class="container footer-inner">
+      <span>AVÉRA AI</span>
+      <span>INTELLIGENCE FOR HUMAN FLOURISHING</span>
+    </div>
   </footer>
 
 </body>
