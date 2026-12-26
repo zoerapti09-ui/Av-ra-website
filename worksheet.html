@@ -4,119 +4,267 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Worksheet Creator | AVÉRA AI</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<title>AVÉRA AI | Resource Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#F5EFE5;color:#413330;font-family:'DM Sans',sans-serif}
-header{padding:26px 8%;border-bottom:1px solid #DCCFC2}
-.logo{color:#652B32;font:600 27px 'Playfair Display',serif;letter-spacing:2px}
-.logo span{font:15px 'DM Sans',sans-serif}
-main{max-width:760px;margin:60px auto;padding:0 24px}
-.eyebrow{color:#A66A68;letter-spacing:3px;font-size:11px;font-weight:600}
-h1{font:500 42px 'Playfair Display',serif;color:#652B32;margin:15px 0}
-.intro{line-height:1.8;color:#71635D}
-.panel{background:#FFFCF7;border:1px solid #E5D9CC;border-radius:14px;padding:30px;margin-top:35px}
-label{display:block;font-size:13px;font-weight:600;margin:22px 0 9px}
-select,textarea,input{width:100%;padding:13px;border:1px solid #D8C9BD;border-radius:7px;background:white;color:#413330;font:14px 'DM Sans',sans-serif}
-textarea{min-height:100px;resize:vertical}
-button{margin-top:25px;width:100%;padding:15px;border:0;border-radius:7px;background:#652B32;color:white;font:600 14px 'DM Sans',sans-serif;cursor:pointer}
-button:hover{background:#7A3A41}
-.note{font-size:12px;color:#8A7B72;line-height:1.6;margin-top:18px}
-.result{display:none;margin-top:25px;padding:20px;background:#F5EFE5;border-radius:9px;line-height:1.7}
-footer{text-align:center;padding:30px;color:#8A7B72;font-size:12px}
+:root {
+  --cream:#F5EFE5;
+  --burgundy:#652B32;
+  --rose:#A66A68;
+  --taupe:#C8B7A7;
+  --ink:#413330;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+}
+header {
+  padding:25px 8%;
+  border-bottom:1px solid #dfd3c6;
+}
+.logo {
+  color:var(--burgundy);
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  letter-spacing:3px;
+}
+main {
+  max-width:850px;
+  margin:65px auto;
+  padding:0 24px;
+}
+.eyebrow {
+  color:var(--rose);
+  letter-spacing:3px;
+  font-size:11px;
+  font-weight:700;
+}
+h1 {
+  font-family:'Playfair Display',serif;
+  font-size:42px;
+  font-weight:500;
+  color:var(--burgundy);
+  margin:12px 0;
+}
+.intro {
+  line-height:1.8;
+  color:#756660;
+  margin-bottom:35px;
+}
+form {
+  background:#fffaf4;
+  padding:35px;
+  border:1px solid #e6d9cd;
+  border-radius:14px;
+}
+.field {margin-bottom:24px}
+label {
+  display:block;
+  font-weight:600;
+  margin-bottom:9px;
+  font-size:14px;
+}
+select,input,textarea {
+  width:100%;
+  padding:14px;
+  border:1px solid #d9cabe;
+  border-radius:7px;
+  background:#fff;
+  color:var(--ink);
+  font:inherit;
+}
+textarea {min-height:120px;resize:vertical}
+select:focus,input:focus,textarea:focus {
+  outline:2px solid var(--rose);
+  border-color:var(--rose);
+}
+.hint {
+  font-size:12px;
+  color:#897b72;
+  margin-top:7px;
+  line-height:1.6;
+}
+button {
+  background:var(--burgundy);
+  color:white;
+  border:0;
+  padding:16px 25px;
+  border-radius:7px;
+  font:600 14px 'DM Sans',sans-serif;
+  cursor:pointer;
+  width:100%;
+}
+button:hover {background:#7c3b43}
+.notice {
+  background:#f3e8df;
+  border-left:3px solid var(--rose);
+  padding:14px;
+  font-size:12px;
+  line-height:1.7;
+  margin:25px 0;
+}
+#result {
+  display:none;
+  margin-top:22px;
+  padding:20px;
+  border-radius:8px;
+  background:#f1e8df;
+  line-height:1.7;
+}
+footer {
+  text-align:center;
+  padding:30px;
+  color:#897b72;
+  font-size:12px;
+}
+@media(max-width:600px) {
+  main {margin:40px auto}
+  h1 {font-size:34px}
+  form {padding:22px}
+}
 </style>
 </head>
 <body>
-<header><div class="logo">AVÉRA<span> AI</span></div></header>
+<header>
+  <div class="logo">AVÉRA AI</div>
+</header>
 
 <main>
-<div class="eyebrow">AVÉRA AI · PROFESSIONAL TOOLS</div>
-<h1>AI Worksheet Creator</h1>
-<p class="intro">Create thoughtful, evidence-informed therapeutic worksheets designed to support your professional practice.</p>
+  <div class="eyebrow">YOUR PROFESSIONAL AI WORKSPACE</div>
+  <h1>Resource Creator</h1>
+  <p class="intro">
+    Create thoughtful, scientifically informed psychological
+    resources tailored to your professional needs.
+    Choose your preferences or describe exactly what you need.
+  </p>
 
-<section class="panel">
-<form id="worksheetForm">
+  <form id="resourceForm">
+    <div class="field">
+      <label for="resourceType">1. What would you like to create?</label>
+      <select id="resourceType" required>
+        <option value="">Select resource type</option>
+        <option>Therapeutic worksheet</option>
+        <option>Psychoeducational handout</option>
+        <option>Therapeutic exercise</option>
+        <option>Reflection journal</option>
+        <option>Session activity</option>
+        <option>Group activity</option>
+        <option>Family or couples activity</option>
+        <option>Homework assignment</option>
+        <option>Coping strategies guide</option>
+        <option>Workshop material</option>
+      </select>
+    </div>
 
-<label for="approach">Therapeutic approach</label>
-<select id="approach" required>
-<option value="">Select an approach</option>
-<option>Cognitive Behavioural Therapy (CBT)</option>
-<option>Third-wave CBT (ACT, DBT, CFT)</option>
-<option>Psychodynamic / Psychoanalytic approach</option>
-<option>Systemic Therapy</option>
-<option>Family Therapy</option>
-<option>Emotion-Focused Therapy (EFT)</option>
-<option>Person-Centred / Humanistic approach</option>
-<option>Gestalt Therapy</option>
-<option>Solution-Focused Brief Therapy</option>
-<option>Narrative Therapy</option>
-<option>Interpersonal Therapy (IPT)</option>
-<option>Mindfulness-Based Approaches</option>
-<option>Integrative / Eclectic approach</option>
-<option>General Psychoeducation</option>
-<option>Other / Specify in additional instructions</option>
-</select>
+    <div class="field">
+      <label for="approach">2. Therapeutic or psychological approach</label>
+      <select id="approach">
+        <option value="">Select an approach (optional)</option>
+        <option>CBT</option>
+        <option>Third-wave CBT (ACT, DBT, CFT)</option>
+        <option>Psychodynamic / Psychoanalytic</option>
+        <option>Systemic therapy</option>
+        <option>Family therapy</option>
+        <option>Emotion-focused therapy</option>
+        <option>Person-centred / Humanistic</option>
+        <option>Gestalt therapy</option>
+        <option>Solution-focused brief therapy</option>
+        <option>Narrative therapy</option>
+        <option>Interpersonal psychotherapy</option>
+        <option>Mindfulness-based approaches</option>
+        <option>Integrative / Eclectic</option>
+        <option>General psychoeducation</option>
+        <option>Other</option>
+      </select>
+    </div>
 
-<label for="audience">Intended audience</label>
-<select id="audience" required>
-<option value="">Select an audience</option>
-<option>Adults</option>
-<option>Children</option>
-<option>Adolescents</option>
-<option>Older adults</option>
-<option>Couples</option>
-<option>Families</option>
-<option>Parents / Caregivers</option>
-<option>Groups</option>
-<option>University students</option>
-<option>Psychology professionals</option>
-<option>Other / Specify in additional instructions</option>
-</select>
+    <div class="field">
+      <label for="audience">3. Who is this resource for?</label>
+      <select id="audience">
+        <option value="">Select audience (optional)</option>
+        <option>Adults</option>
+        <option>Children</option>
+        <option>Adolescents</option>
+        <option>Older adults</option>
+        <option>Couples</option>
+        <option>Families</option>
+        <option>Parents / Caregivers</option>
+        <option>Groups</option>
+        <option>University students</option>
+        <option>Psychology professionals</option>
+        <option>Healthcare professionals</option>
+        <option>Employees / Organizations</option>
+        <option>Other</option>
+      </select>
+    </div>
 
-<label for="focus">Area of focus</label>
-<select id="focus" required>
-<option value="">Select an area</option>
-<option>Anxiety</option>
-<option>Depression</option>
-<option>Trauma and PTSD</option>
-<option>Relationships</option>
-<option>Grief and loss</option>
-<option>Emotional regulation</option>
-<option>Self-esteem</option>
-<option>Stress and burnout</option>
-<option>Family dynamics</option>
-<option>Parenting</option>
-<option>Behavioural difficulties</option>
-<option>Personal development</option>
-<option>Other / Specify in additional instructions</option>
-</select>
+    <div class="field">
+      <label for="focus">4. Area of focus</label>
+      <select id="focus">
+        <option value="">Select topic (optional)</option>
+        <option>Anxiety</option>
+        <option>Depression</option>
+        <option>Trauma / PTSD</option>
+        <option>Relationships</option>
+        <option>Grief and loss</option>
+        <option>Emotional regulation</option>
+        <option>Self-esteem</option>
+        <option>Stress and burnout</option>
+        <option>Family dynamics</option>
+        <option>Parenting</option>
+        <option>Behavioural difficulties</option>
+        <option>Chronic illness and adjustment</option>
+        <option>Hospitalization and coping</option>
+        <option>Workplace wellbeing</option>
+        <option>Personal development</option>
+        <option>Other</option>
+      </select>
+    </div>
 
-<label for="topic">What should the worksheet help with?</label>
-<textarea id="topic" placeholder="Describe the purpose of the worksheet..." required></textarea>
+    <div class="field">
+      <label for="topic">5. Specific topic or objective</label>
+      <input id="topic" type="text"
+        placeholder="e.g. Managing anxiety before a medical procedure">
+    </div>
 
-<label for="instructions">Additional instructions (optional)</label>
-<textarea id="instructions" placeholder="Specific exercises, preferred tone, complexity, cultural considerations..."></textarea>
+    <div class="field">
+      <label for="description">6. Describe what you need</label>
+      <textarea id="description"
+        placeholder="Tell AVÉRA AI what you would like the resource to include, its purpose, preferred length, tone, structure or any other requirements."></textarea>
+      <div class="hint">You can write freely here. This field is optional.</div>
+    </div>
 
-<button type="submit">Create my worksheet</button>
+    <div class="field">
+      <label for="instructions">7. Additional instructions</label>
+      <textarea id="instructions"
+        placeholder="Any other preferences or requirements?"></textarea>
+    </div>
 
-<p class="note">Prototype version: AI generation is not connected yet. Do not enter names, identifying details or confidential client information. All materials must be reviewed by a qualified professional before use.</p>
-</form>
+    <div class="notice">
+      Please do not enter names, identifying details or confidential
+      client information. Resources are drafts for professional review.
+      This prototype does not send your entries to an AI service.
+    </div>
 
-<div class="result" id="result">
-<strong>Your worksheet request is ready!</strong>
-<p>We've captured your selections. The next development step is connecting the AI engine to generate your worksheet.</p>
-</div>
-</section>
+    <button type="submit">Create my resource</button>
+    <div id="result" role="status">
+      <strong>Your resource request is ready.</strong><br>
+      The AI generation feature will be connected in the next development
+      stage. No information has been sent or stored.
+    </div>
+  </form>
 </main>
 
 <footer>AVÉRA AI · Intelligence for Human Flourishing</footer>
 
 <script>
-document.getElementById('worksheetForm').addEventListener('submit',function(event){
-event.preventDefault();
-document.getElementById('result').style.display='block';
-document.getElementById('result').scrollIntoView({behavior:'smooth'});
+document.getElementById('resourceForm').addEventListener('submit', function(event) {
+  event.preventDefault();
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
 });
 </script>
 </body>
