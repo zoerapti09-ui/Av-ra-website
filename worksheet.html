@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worksheet Creator | AVÉRA AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #F5EFE5;
+      color: #413330;
+      font-family: 'DM Sans', sans-serif;
+    }
+    header {
+      padding: 26px 8%;
+      border-bottom: 1px solid #DCCFC2;
+    }
+    .logo {
+      color: #652B32;
+      font: 600 27px 'Playfair Display', serif;
+      letter-spacing: 2px;
+    }
+    .logo span { font-family: 'DM Sans', sans-serif; font-size: 15px; }
+    main {
+      max-width: 760px;
+      margin: 65px auto;
+      padding: 0 24px;
+    }
+    .eyebrow {
+      color: #A66A68;
+      letter-spacing: 3px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    h1 {
+      font: 500 42px 'Playfair Display', serif;
+      color: #652B32;
+      margin: 15px 0;
+    }
+    .intro { line-height: 1.8; color: #71635D; }
+    .panel {
+      background: #FFFCF7;
+      border: 1px solid #E5D9CC;
+      border-radius: 14px;
+      padding: 30px;
+      margin-top: 35px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 22px 0 9px;
+    }
+    select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #D8C9BD;
+      border-radius: 7px;
+      background: white;
+      color: #413330;
+      font: 14px 'DM Sans', sans-serif;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    button {
+      margin-top: 25px;
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 7px;
+      background: #652B32;
+      color: white;
+      font: 600 14px 'DM Sans', sans-serif;
+      cursor: pointer;
+    }
+    button:hover { background: #7A3A41; }
+    .note { font-size: 12px; color: #8A7B72; line-height: 1.6; margin-top: 18px; }
+    footer { text-align: center; padding: 30px; color: #8A7B72; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">AVÉRA<span> AI</span></div>
+  </header>
+
+  <main>
+    <div class="eyebrow">AVÉRA AI · PROFESSIONAL TOOLS</div>
+    <h1>AI Worksheet Creator</h1>
+    <p class="intro">
+      Create thoughtful, evidence-informed therapeutic worksheets
+      designed to support your professional practice.
+    </p>
+
+    <section class="panel">
+      <form id="worksheetForm">
+        <label for="approach">Therapeutic approach</label>
+        <select id="approach">
+          <option>Cognitive Behavioural Therapy (CBT)</option>
+          <option>Acceptance and Commitment Therapy (ACT)</option>
+          <option>Mindfulness-based approach</option>
+          <option>Psychodynamic approach</option>
+          <option>General psychoeducation</option>
+        </select>
+
+        <label for="audience">Intended audience</label>
+        <select id="audience">
+          <option>Adults</option>
+          <option>Adolescents</option>
+          <option>Children</option>
+          <option>Couples</option>
+          <option>Groups</option>
+        </select>
+
+        <label for="topic">What should the worksheet help with?</label>
+        <textarea id="topic" placeholder="For example: identifying and challenging anxious thoughts."></textarea>
+
+        <button type="submit">Create my worksheet</button>
+        <p class="note">
+          This is an early prototype. Do not enter names, identifying details,
+          or confidential client information. All generated material must be
+          reviewed by a qualified professional before use.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer>AVÉRA AI · Intelligence for Human Flourishing</footer>
+
+  <script>
+    document.getElementById('worksheetForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      alert('Thank you! The AVÉRA AI Worksheet Creator is taking shape. AI generation will be connected in a later step.');
+    });
+  </script>
+</body>
+</html>
