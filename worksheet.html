@@ -5,267 +5,445 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AVÉRA AI | Resource Creator</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --cream:#F5EFE5;
-  --burgundy:#652B32;
-  --rose:#A66A68;
-  --taupe:#C8B7A7;
-  --ink:#413330;
+  --cream: #F5EFE5;
+  --burgundy: #652B32;
+  --rose: #A66A68;
+  --taupe: #C8B7A7;
+  --ink: #413330;
+  --white: #FFFFFF;
 }
-* {box-sizing:border-box}
+* { box-sizing: border-box; }
 body {
-  margin:0;
-  background:var(--cream);
-  color:var(--ink);
-  font-family:'DM Sans',sans-serif;
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
 }
 header {
-  padding:25px 8%;
-  border-bottom:1px solid #dfd3c6;
+  padding: 24px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e6d9ca;
 }
 .logo {
-  color:var(--burgundy);
-  font-family:'Playfair Display',serif;
-  font-size:27px;
-  letter-spacing:3px;
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  color: var(--burgundy);
+  letter-spacing: 3px;
+}
+.logo small {
+  display: block;
+  font: 10px 'DM Sans', sans-serif;
+  letter-spacing: 3px;
+  margin-top: 3px;
+}
+nav a {
+  color: var(--burgundy);
+  text-decoration: none;
+  font-size: 13px;
 }
 main {
-  max-width:850px;
-  margin:65px auto;
-  padding:0 24px;
+  max-width: 1050px;
+  margin: 55px auto;
+  padding: 0 22px;
 }
 .eyebrow {
-  color:var(--rose);
-  letter-spacing:3px;
-  font-size:11px;
-  font-weight:700;
+  color: var(--rose);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: 700;
 }
-h1 {
-  font-family:'Playfair Display',serif;
-  font-size:42px;
-  font-weight:500;
-  color:var(--burgundy);
-  margin:12px 0;
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--burgundy);
 }
-.intro {
-  line-height:1.8;
-  color:#756660;
-  margin-bottom:35px;
+h1 { font-size: clamp(35px, 5vw, 48px); margin: 12px 0; }
+.intro { max-width: 650px; line-height: 1.8; color: #76665e; }
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-top: 38px;
+  align-items: start;
 }
-form {
-  background:#fffaf4;
-  padding:35px;
-  border:1px solid #e6d9cd;
-  border-radius:14px;
+.panel {
+  background: var(--white);
+  border: 1px solid #eadfd4;
+  border-radius: 12px;
+  padding: 27px;
 }
-.field {margin-bottom:24px}
+.panel h2 { font-size: 23px; margin-top: 0; }
+.field { margin-bottom: 20px; }
 label {
-  display:block;
-  font-weight:600;
-  margin-bottom:9px;
-  font-size:14px;
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
 }
-select,input,textarea {
-  width:100%;
-  padding:14px;
-  border:1px solid #d9cabe;
-  border-radius:7px;
-  background:#fff;
-  color:var(--ink);
-  font:inherit;
+input, select, textarea {
+  width: 100%;
+  border: 1px solid #ded2c6;
+  background: #fffdfa;
+  border-radius: 6px;
+  padding: 12px;
+  color: var(--ink);
+  font: 14px 'DM Sans', sans-serif;
 }
-textarea {min-height:120px;resize:vertical}
-select:focus,input:focus,textarea:focus {
-  outline:2px solid var(--rose);
-  border-color:var(--rose);
-}
-.hint {
-  font-size:12px;
-  color:#897b72;
-  margin-top:7px;
-  line-height:1.6;
+textarea { min-height: 105px; resize: vertical; }
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--rose);
+  outline-offset: 1px;
 }
 button {
-  background:var(--burgundy);
-  color:white;
-  border:0;
-  padding:16px 25px;
-  border-radius:7px;
-  font:600 14px 'DM Sans',sans-serif;
-  cursor:pointer;
-  width:100%;
+  border: 0;
+  background: var(--burgundy);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 6px;
+  font: 600 13px 'DM Sans', sans-serif;
+  cursor: pointer;
 }
-button:hover {background:#7c3b43}
+button:hover { background: #7b3b43; }
+button.secondary {
+  background: transparent;
+  color: var(--burgundy);
+  border: 1px solid var(--burgundy);
+}
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .notice {
-  background:#f3e8df;
-  border-left:3px solid var(--rose);
-  padding:14px;
-  font-size:12px;
-  line-height:1.7;
-  margin:25px 0;
+  background: #f7f1eb;
+  border-left: 3px solid var(--rose);
+  padding: 13px;
+  margin-top: 20px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #76665e;
 }
-#result {
-  display:none;
-  margin-top:22px;
-  padding:20px;
-  border-radius:8px;
-  background:#f1e8df;
-  line-height:1.7;
+#preview { display: none; }
+.preview-page {
+  border: 1px solid #e9ded2;
+  padding: 25px;
+  background: white;
+}
+.preview-brand {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 3px;
+  color: var(--burgundy);
+  font-size: 17px;
+}
+.preview-brand small {
+  display: block;
+  font: 9px 'DM Sans', sans-serif;
+  letter-spacing: 2px;
+}
+.preview-page h2 { font-size: 27px; margin: 28px 0 8px; }
+.preview-meta { color: var(--rose); font-size: 11px; margin-bottom: 22px; }
+.preview-section { margin: 22px 0; }
+.preview-section h3 { font-size: 17px; margin-bottom: 8px; }
+.preview-section p, .preview-section li {
+  font-size: 13px;
+  line-height: 1.8;
+}
+.write-space {
+  height: 75px;
+  border-bottom: 1px solid #ded2c6;
+  margin-top: 10px;
 }
 footer {
-  text-align:center;
-  padding:30px;
-  color:#897b72;
-  font-size:12px;
+  text-align: center;
+  padding: 35px 20px;
+  font-size: 11px;
+  color: #88766d;
 }
-@media(max-width:600px) {
-  main {margin:40px auto}
-  h1 {font-size:34px}
-  form {padding:22px}
+@media(max-width: 720px) {
+  .layout { grid-template-columns: 1fr; }
+  header { padding: 20px; }
+  main { margin-top: 35px; }
+}
+@media print {
+  body { background: white; }
+  header, main > .intro, main > .eyebrow, main > h1,
+  #formPanel, #previewActions, footer { display: none !important; }
+  main { margin: 0; padding: 0; max-width: none; }
+  .layout { display: block; margin: 0; }
+  #preview { display: block !important; }
+  .panel { border: 0; padding: 0; }
+  .preview-page { border: 0; padding: 0; }
 }
 </style>
 </head>
+
 <body>
 <header>
-  <div class="logo">AVÉRA AI</div>
+  <div class="logo">AVÉRA AI<small>INTELLIGENCE FOR HUMAN FLOURISHING</small></div>
+  <nav><a href="index.html">← Back to Home</a></nav>
 </header>
 
 <main>
-  <div class="eyebrow">YOUR PROFESSIONAL AI WORKSPACE</div>
+  <div class="eyebrow">Professional Workspace</div>
   <h1>Resource Creator</h1>
   <p class="intro">
-    Create thoughtful, scientifically informed psychological
-    resources tailored to your professional needs.
-    Choose your preferences or describe exactly what you need.
+    Create structured psychological resource drafts for your professional
+    work. Define your audience, approach and purpose, then preview your
+    material in a clean, printable format.
   </p>
 
-  <form id="resourceForm">
-    <div class="field">
-      <label for="resourceType">1. What would you like to create?</label>
-      <select id="resourceType" required>
-        <option value="">Select resource type</option>
-        <option>Therapeutic worksheet</option>
-        <option>Psychoeducational handout</option>
-        <option>Therapeutic exercise</option>
-        <option>Reflection journal</option>
-        <option>Session activity</option>
-        <option>Group activity</option>
-        <option>Family or couples activity</option>
-        <option>Homework assignment</option>
-        <option>Coping strategies guide</option>
-        <option>Workshop material</option>
-      </select>
-    </div>
+  <div class="layout">
+    <section class="panel" id="formPanel">
+      <h2>Resource details</h2>
 
-    <div class="field">
-      <label for="approach">2. Therapeutic or psychological approach</label>
-      <select id="approach">
-        <option value="">Select an approach (optional)</option>
-        <option>CBT</option>
-        <option>Third-wave CBT (ACT, DBT, CFT)</option>
-        <option>Psychodynamic / Psychoanalytic</option>
-        <option>Systemic therapy</option>
-        <option>Family therapy</option>
-        <option>Emotion-focused therapy</option>
-        <option>Person-centred / Humanistic</option>
-        <option>Gestalt therapy</option>
-        <option>Solution-focused brief therapy</option>
-        <option>Narrative therapy</option>
-        <option>Interpersonal psychotherapy</option>
-        <option>Mindfulness-based approaches</option>
-        <option>Integrative / Eclectic</option>
-        <option>General psychoeducation</option>
-        <option>Other</option>
-      </select>
-    </div>
+      <form id="resourceForm">
+        <div class="field">
+          <label for="type">Resource type</label>
+          <select id="type" required>
+            <option value="">Select resource type</option>
+            <option>Therapeutic worksheet</option>
+            <option>Psychoeducational handout</option>
+            <option>Therapeutic exercise</option>
+            <option>Reflection journal</option>
+            <option>Session activity</option>
+            <option>Group activity</option>
+            <option>Family or couples activity</option>
+            <option>Homework assignment</option>
+            <option>Coping strategies guide</option>
+            <option>Workshop material</option>
+          </select>
+        </div>
 
-    <div class="field">
-      <label for="audience">3. Who is this resource for?</label>
-      <select id="audience">
-        <option value="">Select audience (optional)</option>
-        <option>Adults</option>
-        <option>Children</option>
-        <option>Adolescents</option>
-        <option>Older adults</option>
-        <option>Couples</option>
-        <option>Families</option>
-        <option>Parents / Caregivers</option>
-        <option>Groups</option>
-        <option>University students</option>
-        <option>Psychology professionals</option>
-        <option>Healthcare professionals</option>
-        <option>Employees / Organizations</option>
-        <option>Other</option>
-      </select>
-    </div>
+        <div class="field">
+          <label for="specialty">Professional area</label>
+          <select id="specialty" required>
+            <option value="">Select professional area</option>
+            <option>Clinical & Psychotherapy</option>
+            <option>Health & Hospital Psychology</option>
+            <option>Organizational Psychology</option>
+            <option>Educational Psychology</option>
+            <option>Research & Academia</option>
+            <option>Assessment Support</option>
+            <option>Professional Practice</option>
+          </select>
+        </div>
 
-    <div class="field">
-      <label for="focus">4. Area of focus</label>
-      <select id="focus">
-        <option value="">Select topic (optional)</option>
-        <option>Anxiety</option>
-        <option>Depression</option>
-        <option>Trauma / PTSD</option>
-        <option>Relationships</option>
-        <option>Grief and loss</option>
-        <option>Emotional regulation</option>
-        <option>Self-esteem</option>
-        <option>Stress and burnout</option>
-        <option>Family dynamics</option>
-        <option>Parenting</option>
-        <option>Behavioural difficulties</option>
-        <option>Chronic illness and adjustment</option>
-        <option>Hospitalization and coping</option>
-        <option>Workplace wellbeing</option>
-        <option>Personal development</option>
-        <option>Other</option>
-      </select>
-    </div>
+        <div class="field">
+          <label for="approach">Psychological approach</label>
+          <select id="approach">
+            <option value="">Select approach</option>
+            <option>CBT</option>
+            <option>Third-wave CBT (ACT, DBT, CFT)</option>
+            <option>Psychodynamic / Psychoanalytic</option>
+            <option>Systemic</option>
+            <option>Family Therapy</option>
+            <option>Emotionally Focused Therapy</option>
+            <option>Person-centred / Humanistic</option>
+            <option>Gestalt</option>
+            <option>Solution-focused Brief Therapy</option>
+            <option>Narrative Therapy</option>
+            <option>Interpersonal Therapy</option>
+            <option>Mindfulness-based</option>
+            <option>Integrative / Eclectic</option>
+            <option>General Psychoeducation</option>
+            <option>Other</option>
+          </select>
+        </div>
 
-    <div class="field">
-      <label for="topic">5. Specific topic or objective</label>
-      <input id="topic" type="text"
-        placeholder="e.g. Managing anxiety before a medical procedure">
-    </div>
+        <div class="field">
+          <label for="audience">Intended audience</label>
+          <select id="audience" required>
+            <option value="">Select audience</option>
+            <option>Adults</option>
+            <option>Children</option>
+            <option>Adolescents</option>
+            <option>Older adults</option>
+            <option>Couples</option>
+            <option>Families</option>
+            <option>Parents / Caregivers</option>
+            <option>Groups</option>
+            <option>University students</option>
+            <option>Psychology professionals</option>
+            <option>Healthcare professionals</option>
+            <option>Employees / Organizations</option>
+            <option>Other</option>
+          </select>
+        </div>
 
-    <div class="field">
-      <label for="description">6. Describe what you need</label>
-      <textarea id="description"
-        placeholder="Tell AVÉRA AI what you would like the resource to include, its purpose, preferred length, tone, structure or any other requirements."></textarea>
-      <div class="hint">You can write freely here. This field is optional.</div>
-    </div>
+        <div class="field">
+          <label for="focus">Area of focus</label>
+          <select id="focus" required>
+            <option value="">Select area of focus</option>
+            <option>Anxiety</option>
+            <option>Depression</option>
+            <option>Trauma / PTSD</option>
+            <option>Relationships</option>
+            <option>Grief and Loss</option>
+            <option>Emotional Regulation</option>
+            <option>Self-esteem</option>
+            <option>Stress and Burnout</option>
+            <option>Family Dynamics</option>
+            <option>Parenting</option>
+            <option>Behavioural Difficulties</option>
+            <option>Chronic Illness and Adjustment</option>
+            <option>Hospitalization and Coping</option>
+            <option>Workplace Wellbeing</option>
+            <option>Personal Development</option>
+            <option>Other</option>
+          </select>
+        </div>
 
-    <div class="field">
-      <label for="instructions">7. Additional instructions</label>
-      <textarea id="instructions"
-        placeholder="Any other preferences or requirements?"></textarea>
-    </div>
+        <div class="field">
+          <label for="topic">Specific topic</label>
+          <input id="topic" type="text" placeholder="e.g. Understanding anxious thoughts" required>
+        </div>
 
-    <div class="notice">
-      Please do not enter names, identifying details or confidential
-      client information. Resources are drafts for professional review.
-      This prototype does not send your entries to an AI service.
-    </div>
+        <div class="field">
+          <label for="description">Describe what you would like to create</label>
+          <textarea id="description" placeholder="Explain the purpose, content and specific needs of your resource..."></textarea>
+        </div>
 
-    <button type="submit">Create my resource</button>
-    <div id="result" role="status">
-      <strong>Your resource request is ready.</strong><br>
-      The AI generation feature will be connected in the next development
-      stage. No information has been sent or stored.
-    </div>
-  </form>
+        <div class="field">
+          <label for="instructions">Additional instructions (optional)</label>
+          <textarea id="instructions" placeholder="Any particular structure, length, tone or requirements?"></textarea>
+        </div>
+
+        <button type="submit">Create Resource Preview →</button>
+      </form>
+
+      <div class="notice">
+        <strong>Privacy:</strong> Do not enter client names, identifying
+        details or confidential clinical information. This prototype
+        processes your selections locally in your browser and does not
+        send them to an AI service or save them to a server.
+      </div>
+    </section>
+
+    <section class="panel" id="preview">
+      <div id="previewContent"></div>
+      <div class="notice" id="professionalNote">
+        This is a demonstration draft, not AI-generated or scientifically
+        validated content. Review and adapt all material before professional use.
+      </div>
+      <div class="actions" id="previewActions" style="margin-top:20px">
+        <button type="button" onclick="window.print()">Print / Save as PDF</button>
+        <button type="button" class="secondary" onclick="editResource()">Edit details</button>
+      </div>
+    </section>
+  </div>
 </main>
 
-<footer>AVÉRA AI · Intelligence for Human Flourishing</footer>
+<footer>
+  AVÉRA AI · Intelligence for Human Flourishing<br>
+  A professional workspace for psychology.
+</footer>
 
 <script>
-document.getElementById('resourceForm').addEventListener('submit', function(event) {
+const form = document.getElementById('resourceForm');
+
+form.addEventListener('submit', function(event) {
   event.preventDefault();
-  document.getElementById('result').style.display = 'block';
-  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+
+  const data = {
+    type: document.getElementById('type').value,
+    specialty: document.getElementById('specialty').value,
+    approach: document.getElementById('approach').value || 'Not specified',
+    audience: document.getElementById('audience').value,
+    focus: document.getElementById('focus').value,
+    topic: document.getElementById('topic').value.trim(),
+    description: document.getElementById('description').value.trim(),
+    instructions: document.getElementById('instructions').value.trim()
+  };
+
+  const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+
+  const safe = Object.fromEntries(
+    Object.entries(data).map(([key, value]) => [key, escapeHTML(value)])
+  );
+
+  document.getElementById('previewContent').innerHTML = `
+    <div class="preview-page">
+      <div class="preview-brand">
+        AVÉRA AI
+        <small>INTELLIGENCE FOR HUMAN FLOURISHING</small>
+      </div>
+
+      <h2>${safe.topic}</h2>
+      <div class="preview-meta">
+        ${safe.type} · ${safe.audience}
+      </div>
+
+      <div class="preview-section">
+        <h3>Resource Overview</h3>
+        <p><strong>Professional area:</strong> ${safe.specialty}</p>
+        <p><strong>Psychological approach:</strong> ${safe.approach}</p>
+        <p><strong>Area of focus:</strong> ${safe.focus}</p>
+      </div>
+
+      <div class="preview-section">
+        <h3>Purpose</h3>
+        <p>This resource is intended to support professional work
+        relating to ${safe.topic}, with an intended audience of
+        ${safe.audience.toLowerCase()}.</p>
+      </div>
+
+      <div class="preview-section">
+        <h3>Resource Description</h3>
+        <p>${safe.description || 'A resource draft addressing the selected topic and professional context.'}</p>
+      </div>
+
+      <div class="preview-section">
+        <h3>Suggested Structure</h3>
+        <ol>
+          <li>Introduction to the topic.</li>
+          <li>Explanation of the main concepts.</li>
+          <li>Guided activity or reflection.</li>
+          <li>Practical application.</li>
+          <li>Closing reflection.</li>
+        </ol>
+      </div>
+
+      ${safe.instructions !== ' ' && safe.instructions
+        ? `<div class="preview-section">
+            <h3>Additional Instructions</h3>
+            <p>${safe.instructions}</p>
+          </div>` : ''}
+
+      <div class="preview-section">
+        <h3>Reflection and Notes</h3>
+        <div class="write-space"></div>
+        <div class="write-space"></div>
+      </div>
+
+      <div class="preview-section">
+        <h3>Professional Review</h3>
+        <p>Review the content for scientific accuracy, suitability
+        for the intended audience and alignment with professional
+        responsibilities before use.</p>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('preview').style.display = 'block';
+  document.getElementById('formPanel').style.display = 'none';
+  window.scrollTo({top: 0, behavior: 'smooth'});
 });
+
+function editResource() {
+  document.getElementById('preview').style.display = 'none';
+  document.getElementById('formPanel').style.display = 'block';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
 </script>
 </body>
 </html>
