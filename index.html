@@ -2,371 +2,686 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#F7F4EE">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F5EFE5">
+<title>AVÉRA AI — Intelligence for Human Flourishing</title>
+<meta name="description" content="A thoughtful professional workspace for psychology.">
 
-  <title>AVÉRA AI — Intelligence for Human Flourishing</title>
-  <meta name="description" content="Thoughtful AI tools for psychology professionals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5EFE5;
+  --paper: #FCFAF6;
+  --burgundy: #652B32;
+  --rose: #A66A68;
+  --taupe: #C8B7A7;
+  --ink: #413330;
+  --muted: #81736D;
+  --line: #E5DCD1;
+}
 
-  <style>
-    :root {
-      --cream: #F7F4EE;
-      --burgundy: #652B32;
-      --ink: #413330;
-      --muted: #81736D;
-      --line: #DED6CC;
-      --white: #FCFBF8;
-    }
+* { box-sizing: border-box; }
 
-    * {
-      box-sizing: border-box;
-    }
+html { scroll-behavior: smooth; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
 
-    body {
-      margin: 0;
-      background: var(--cream);
-      color: var(--ink);
-      font-family: 'DM Sans', sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
+a { color: inherit; }
 
-    a {
-      color: inherit;
-    }
+.container {
+  width: min(1160px, 88%);
+  margin: auto;
+}
 
-    .container {
-      width: min(1120px, 86%);
-      margin: 0 auto;
-    }
+header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
 
-    header {
-      border-bottom: 1px solid var(--line);
-    }
+.header-inner {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 
-    .header-inner {
-      min-height: 88px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+.brand {
+  color: var(--burgundy);
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
 
-    .brand {
-      color: var(--burgundy);
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 29px;
-      letter-spacing: 2px;
-      text-decoration: none;
-    }
+.brand span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-left: 5px;
+}
 
-    .brand span {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 10px;
-      letter-spacing: 2px;
-      margin-left: 5px;
-    }
+nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
 
-    nav {
-      display: flex;
-      gap: 34px;
-    }
+nav a {
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--ink);
+  transition: color .25s ease;
+}
 
-    nav a {
-      color: var(--ink);
-      font-size: 11px;
-      letter-spacing: 1.2px;
-      text-decoration: none;
-    }
+nav a:hover { color: var(--rose); }
 
-    nav a:hover {
-      color: var(--burgundy);
-    }
+.nav-cta {
+  border: 1px solid var(--burgundy);
+  color: var(--burgundy);
+  padding: 12px 17px;
+}
 
-    .hero {
-      padding: 125px 0 135px;
-      border-bottom: 1px solid var(--line);
-    }
+.hero {
+  padding: 75px 0 90px;
+  background: var(--cream);
+  overflow: hidden;
+}
 
-    .hero-inner {
-      max-width: 850px;
-    }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 65px;
+}
 
-    .eyebrow {
-      color: var(--burgundy);
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-    }
+.eyebrow {
+  color: var(--rose);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
 
-    h1, h2, h3 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-weight: 400;
-    }
+h1, h2, h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+}
 
-    h1 {
-      max-width: 780px;
-      margin: 28px 0;
-      color: var(--burgundy);
-      font-size: clamp(52px, 7vw, 82px);
-      line-height: 1.12;
-      letter-spacing: -1.5px;
-    }
+h1 {
+  color: var(--burgundy);
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  margin: 25px 0;
+}
 
-    .hero-description {
-      max-width: 590px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.9;
-    }
+h1 em {
+  font-weight: 400;
+  color: var(--rose);
+}
 
-    .hero-link {
-      display: inline-block;
-      margin-top: 38px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--burgundy);
-      color: var(--burgundy);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 1.5px;
-      text-decoration: none;
-    }
+.hero-copy {
+  max-width: 500px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
 
-    .hero-link:hover {
-      opacity: .65;
-    }
+.primary-link {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 15px 23px;
+  background: var(--burgundy);
+  color: white;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  transition: background .25s, transform .25s;
+}
 
-    .about {
-      padding: 105px 0;
-      background: var(--white);
-      border-bottom: 1px solid var(--line);
-    }
+.primary-link:hover {
+  background: var(--rose);
+  transform: translateY(-3px);
+}
 
-    .section-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.5fr;
-      gap: 90px;
-      align-items: start;
-    }
+.hero-photo-wrap {
+  position: relative;
+  padding: 0 0 25px 25px;
+}
 
-    h2 {
-      margin: 0;
-      color: var(--burgundy);
-      font-size: clamp(36px, 4vw, 49px);
-      line-height: 1.2;
-    }
+.hero-photo-wrap::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 75%;
+  height: 85%;
+  background: #D8C6B5;
+}
 
-    .about-copy {
-      max-width: 600px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 2;
-    }
+.hero-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  object-position: center;
+}
 
-    .tools {
-      padding: 105px 0 120px;
-    }
+.photo-caption {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: var(--paper);
+  padding: 16px 21px;
+  color: var(--muted);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 14px;
+}
 
-    .tools-heading {
-      max-width: 650px;
-      margin-bottom: 55px;
-    }
+.intro {
+  padding: 100px 0;
+  text-align: center;
+}
 
-    .tools-heading h2 {
-      margin-top: 18px;
-    }
+.intro h2 {
+  max-width: 760px;
+  margin: 20px auto;
+  color: var(--burgundy);
+  font-size: clamp(36px, 4.5vw, 54px);
+  line-height: 1.25;
+}
 
-    .tool-row {
-      display: grid;
-      grid-template-columns: 1fr 1.5fr auto;
-      gap: 35px;
-      align-items: center;
-      padding: 32px 0;
-      border-top: 1px solid var(--line);
-    }
+.intro p {
+  max-width: 650px;
+  margin: 20px auto 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
 
-    .tool-number {
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: 1px;
-    }
+.divider {
+  width: 55px;
+  height: 1px;
+  background: var(--rose);
+  margin: 35px auto;
+}
 
-    .tool-row h3 {
-      margin: 0;
-      color: var(--burgundy);
-      font-size: 27px;
-    }
+.philosophy {
+  padding: 95px 0;
+  background: #EEE5DA;
+}
 
-    .tool-row p {
-      max-width: 420px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 100px;
+  align-items: center;
+}
 
-    .tool-status {
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: 1.3px;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
+.philosophy h2 {
+  color: var(--burgundy);
+  font-size: clamp(36px, 4vw, 50px);
+  line-height: 1.25;
+  margin: 18px 0;
+}
 
-    footer {
-      padding: 30px 0;
-      border-top: 1px solid var(--line);
-    }
+.philosophy-copy {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
 
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: 1.2px;
-    }
+.philosophy-copy p { margin: 0 0 18px; }
 
-    @media (max-width: 700px) {
-      .container {
-        width: 88%;
-      }
+.specialties {
+  padding: 105px 0;
+}
 
-      .header-inner {
-        min-height: 76px;
-      }
+.section-heading {
+  max-width: 650px;
+  margin-bottom: 50px;
+}
 
-      nav {
-        gap: 15px;
-      }
+.section-heading h2 {
+  color: var(--burgundy);
+  font-size: clamp(36px, 4vw, 50px);
+  margin: 18px 0;
+}
 
-      nav a {
-        font-size: 9px;
-        letter-spacing: .5px;
-      }
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
 
-      .brand {
-        font-size: 23px;
-      }
+.specialty-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
 
-      .hero {
-        padding: 95px 0 105px;
-      }
+.specialty {
+  min-height: 175px;
+  padding: 28px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: background .3s, transform .3s;
+}
 
-      .section-grid {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
+.specialty:hover {
+  background: var(--cream);
+  transform: translateY(-3px);
+}
 
-      .about, .tools {
-        padding: 75px 0;
-      }
+.specialty-number {
+  color: var(--rose);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
 
-      .tool-row {
-        grid-template-columns: 1fr;
-        gap: 13px;
-      }
+.specialty h3 {
+  color: var(--burgundy);
+  font-size: 23px;
+  margin: 20px 0 8px;
+}
 
-      .footer-inner {
-        flex-direction: column;
-        line-height: 1.8;
-      }
-    }
-  </style>
+.specialty p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.workspace {
+  padding: 100px 0;
+  background: var(--burgundy);
+  color: var(--cream);
+}
+
+.workspace .eyebrow { color: #D8AAA4; }
+
+.workspace h2 {
+  max-width: 700px;
+  margin: 18px 0;
+  font-size: clamp(37px, 4.5vw, 55px);
+  line-height: 1.2;
+}
+
+.workspace-intro {
+  max-width: 620px;
+  color: #E5D6D0;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 55px;
+}
+
+.feature {
+  padding: 30px 25px;
+  border: 1px solid rgba(255,255,255,.25);
+  transition: background .3s, transform .3s;
+}
+
+.feature:hover {
+  background: rgba(255,255,255,.08);
+  transform: translateY(-5px);
+}
+
+.feature-number {
+  color: #D8AAA4;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.feature h3 {
+  font-size: 25px;
+  margin: 25px 0 12px;
+}
+
+.feature p {
+  color: #E5D6D0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.feature small {
+  display: inline-block;
+  margin-top: 14px;
+  color: #D8AAA4;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.closing {
+  padding: 100px 0;
+  text-align: center;
+  background: var(--cream);
+}
+
+.closing h2 {
+  color: var(--burgundy);
+  font-size: clamp(38px, 5vw, 58px);
+  margin: 20px auto;
+}
+
+.closing p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+footer {
+  padding: 30px 0;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.footer-brand {
+  color: var(--burgundy);
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+
+/* Gentle entrance movement */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-photo-wrap {
+  animation: settle 1.1s ease both;
+}
+
+@keyframes settle {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+@media (max-width: 800px) {
+  .hero-grid, .philosophy-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .hero { padding: 65px 0; }
+  .hero-photo { height: 380px; }
+  .philosophy-grid { gap: 25px; }
+  .specialty-grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .container { width: 90%; }
+  .header-inner { height: auto; min-height: 75px; }
+  .brand { font-size: 23px; }
+  nav { gap: 12px; }
+  nav a { font-size: 9px; }
+  .nav-cta { padding: 9px; }
+  .hero-photo { height: 310px; }
+  .intro, .specialties, .closing { padding: 75px 0; }
+  .philosophy, .workspace { padding: 75px 0; }
+  .specialty-grid { grid-template-columns: 1fr; }
+  .specialty { min-height: auto; }
+  .footer-inner { flex-direction: column; line-height: 1.8; }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="container header-inner">
-      <a class="brand" href="#">AVÉRA<span>AI</span></a>
+<header>
+  <div class="container header-inner">
+    <a class="brand" href="#">AVÉRA<span>AI</span></a>
+    <nav>
+      <a href="#philosophy">OUR STORY</a>
+      <a href="#specialties">SPECIALTIES</a>
+      <a class="nav-cta" href="#workspace">THE WORKSPACE</a>
+    </nav>
+  </div>
+</header>
 
-      <nav>
-        <a href="#about">ABOUT</a>
-        <a href="#tools">OUR TOOLS</a>
-      </nav>
+<main>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <div class="eyebrow">Intelligence for Human Flourishing</div>
+      <h1>Make room for <em>what matters.</em></h1>
+      <p class="hero-copy">
+        Psychology is deeply human work. AVÉRA AI is being created
+        to support the people behind it — with thoughtful technology,
+        meaningful resources and more room for professional creativity.
+      </p>
+      <a class="primary-link" href="#philosophy">DISCOVER OUR APPROACH</a>
     </div>
-  </header>
 
-  <main>
+    <div class="hero-photo-wrap">
+      <img class="hero-photo"
+        src="https://images.unsplash.com/photo-1758437053633-0cf081264919?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000"
+        alt="A warm, naturally lit creative workspace with books, plants and a desk">
+      <div class="photo-caption">A little more space to think.</div>
+    </div>
+  </div>
+</section>
 
-    <section class="hero">
-      <div class="container">
-        <div class="hero-inner">
-          <div class="eyebrow">Intelligence for Human Flourishing</div>
+<section class="intro reveal">
+  <div class="container">
+    <div class="eyebrow">A different kind of technology</div>
+    <h2>Because the human side of psychology should always come first.</h2>
+    <div class="divider"></div>
+    <p>
+      We imagine a professional workspace where psychological
+      knowledge and thoughtful innovation come together.
+      Not to replace professional judgement, but to give it
+      more room to flourish.
+    </p>
+  </div>
+</section>
 
-          <h1>Make room for what matters.</h1>
+<section class="philosophy" id="philosophy">
+  <div class="container philosophy-grid">
+    <div class="reveal">
+      <div class="eyebrow">The idea behind AVÉRA</div>
+      <h2>Where science meets thoughtful innovation.</h2>
+    </div>
+    <div class="philosophy-copy reveal">
+      <p>
+        Behind every psychological resource, every research project
+        and every professional decision, there is time, care and
+        expertise.
+      </p>
+      <p>
+        We believe technology can help make that work more
+        manageable — while respecting the science, responsibility
+        and human understanding at the heart of psychology.
+      </p>
+      <p>
+        AVÉRA AI is being developed as an intelligent professional
+        workspace for psychology, shaped around the needs of
+        professionals across different fields.
+      </p>
+    </div>
+  </div>
+</section>
 
-          <p class="hero-description">
-            Thoughtful artificial intelligence designed to empower
-            psychology professionals, support their work and make
-            space for meaningful human connection.
-          </p>
+<section class="specialties" id="specialties">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div class="eyebrow">One workspace. Many perspectives.</div>
+      <h2>Psychology is more than one discipline.</h2>
+      <p>
+        AVÉRA AI is being designed with the breadth of the
+        psychological profession in mind.
+      </p>
+    </div>
 
-          <a class="hero-link" href="#tools">
-            DISCOVER AVÉRA AI →
-          </a>
-        </div>
-      </div>
-    </section>
+    <div class="specialty-grid">
+      <article class="specialty reveal">
+        <div class="specialty-number">01</div>
+        <h3>Clinical & Psychotherapy</h3>
+        <p>Resources and professional support for clinical practice.</p>
+      </article>
+      <article class="specialty reveal">
+        <div class="specialty-number">02</div>
+        <h3>Health & Hospital</h3>
+        <p>Tools for health psychology and hospital settings.</p>
+      </article>
+      <article class="specialty reveal">
+        <div class="specialty-number">03</div>
+        <h3>Organizational</h3>
+        <p>Support for workplace wellbeing and organizational work.</p>
+      </article>
+      <article class="specialty reveal">
+        <div class="specialty-number">04</div>
+        <h3>Educational</h3>
+        <p>Resources for learning, development and educational settings.</p>
+      </article>
+      <article class="specialty reveal">
+        <div class="specialty-number">05</div>
+        <h3>Research & Academia</h3>
+        <p>Support for scientific exploration and academic work.</p>
+      </article>
+      <article class="specialty reveal">
+        <div class="specialty-number">06</div>
+        <h3>Assessment Support</h3>
+        <p>Thoughtful organization of professional assessment work.</p>
+      </article>
+      <article class="specialty reveal">
+        <div class="specialty-number">07</div>
+        <h3>Professional Practice</h3>
+        <p>Everyday tools for the work behind the profession.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <section class="about" id="about">
-      <div class="container section-grid">
-        <div>
-          <div class="eyebrow">Our philosophy</div>
-          <h2>Where science meets thoughtful innovation.</h2>
-        </div>
+<section class="workspace" id="workspace">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">The AVÉRA workspace</div>
+      <h2>Thoughtful tools for meaningful work.</h2>
+      <p class="workspace-intro">
+        Our vision is a connected set of professional tools,
+        designed to support the different ways psychologists
+        think, create, research and work.
+      </p>
+    </div>
 
-        <p class="about-copy">
-          We believe technology should support human expertise,
-          never replace it. AVÉRA AI brings psychological knowledge
-          and intelligent tools together to help professionals
-          create meaningful resources and focus on what matters most:
-          people.
+    <div class="feature-grid">
+      <article class="feature reveal">
+        <div class="feature-number">01 / CREATE</div>
+        <h3>Resource Creator</h3>
+        <p>
+          Develop worksheets, psychoeducational materials,
+          exercises and professional resources.
         </p>
-      </div>
-    </section>
+        <small>In development</small>
+      </article>
 
-    <section class="tools" id="tools">
-      <div class="container">
-        <div class="tools-heading">
-          <div class="eyebrow">A new way to work</div>
-          <h2>Created with psychology in mind.</h2>
-        </div>
+      <article class="feature reveal">
+        <div class="feature-number">02 / EXPLORE</div>
+        <h3>Research Assistant</h3>
+        <p>
+          Support scientific exploration, understand theories
+          and organize academic work.
+        </p>
+        <small>Planned</small>
+      </article>
 
-        <div class="tool-row">
-          <div class="tool-number">01 / FIRST TOOL</div>
-
-          <h3>Resource Creator</h3>
-
-          <p>
-            A developing workspace for creating thoughtful,
-            evidence-informed psychological resources
-            for professional practice.
-          </p>
-
-          <div class="tool-status">In development</div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <span>AVÉRA AI</span>
-      <span>INTELLIGENCE FOR HUMAN FLOURISHING</span>
+      <article class="feature reveal">
+        <div class="feature-number">03 / PREPARE</div>
+        <h3>Work Preparation</h3>
+        <p>
+          Organize ideas and prepare professional materials
+          with greater ease.
+        </p>
+        <small>Planned</small>
+      </article>
     </div>
-  </footer>
+  </div>
+</section>
+
+<section class="closing reveal">
+  <div class="container">
+    <div class="eyebrow">AVÉRA AI</div>
+    <h2>More space for the work that matters.</h2>
+    <p>Intelligence for Human Flourishing.</p>
+    <div class="divider"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span class="footer-brand">AVÉRA AI</span>
+    <span>INTELLIGENCE FOR HUMAN FLOURISHING</span>
+    <span>© 2026 AVÉRA AI</span>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+</script>
 
 </body>
 </html>
