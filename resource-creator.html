@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F5EFE5">
+  <title>Resource Creator | AVÉRA AI</title>
+  <meta name="description" content="Create thoughtful, evidence-informed psychological resources with AVÉRA AI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F5EFE5;
+      --burgundy: #652B32;
+      --rose: #A66A68;
+      --taupe: #C8B7A7;
+      --ink: #413330;
+      --white: #FFFCF8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+    }
+    header {
+      padding: 25px 7%;
+      border-bottom: 1px solid rgba(101,43,50,.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      color: var(--burgundy);
+      font: 500 30px 'Playfair Display', serif;
+      letter-spacing: 5px;
+      text-decoration: none;
+    }
+    .back {
+      color: var(--burgundy);
+      text-decoration: none;
+      font-size: 13px;
+    }
+    main {
+      max-width: 850px;
+      margin: 65px auto;
+      padding: 0 24px;
+    }
+    .eyebrow {
+      color: var(--rose);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    h1 {
+      font: 400 clamp(38px, 6vw, 58px) 'Playfair Display', serif;
+      color: var(--burgundy);
+      margin: 17px 0;
+    }
+    .intro {
+      max-width: 620px;
+      line-height: 1.8;
+      color: #756660;
+      font-size: 15px;
+    }
+    .panel {
+      margin-top: 40px;
+      padding: 38px;
+      background: var(--white);
+      border: 1px solid rgba(101,43,50,.12);
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 23px 0 9px;
+    }
+    select, input, textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--taupe);
+      background: #fff;
+      color: var(--ink);
+      font: 14px 'DM Sans', sans-serif;
+      border-radius: 0;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    select:focus, input:focus, textarea:focus {
+      outline: 2px solid var(--rose);
+      outline-offset: 2px;
+    }
+    button {
+      margin-top: 28px;
+      padding: 16px 25px;
+      background: var(--burgundy);
+      color: white;
+      border: 0;
+      font: 600 12px 'DM Sans', sans-serif;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+    button:hover { background: #7b3b43; }
+    .note {
+      margin-top: 25px;
+      font-size: 12px;
+      line-height: 1.7;
+      color: #82736b;
+    }
+    footer {
+      text-align: center;
+      padding: 35px 20px;
+      color: #82736b;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+    @media(max-width:600px) {
+      header { padding: 20px; }
+      main { margin: 42px auto; }
+      .panel { padding: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">AVÉRA</a>
+    <a class="back" href="index.html">← Back to homepage</a>
+  </header>
+
+  <main>
+    <div class="eyebrow">AVÉRA Professional Workspace</div>
+    <h1>Psychological Resource Creator</h1>
+    <p class="intro">
+      Thoughtfully create original psychological resources
+      to support professional practice, psychoeducation
+      and meaningful learning.
+    </p>
+
+    <section class="panel">
+      <form id="resourceForm">
+        <label for="resource">What would you like to create?</label>
+        <select id="resource" required>
+          <option value="">Select a resource type</option>
+          <option>Psychoeducational handout</option>
+          <option>Psychological worksheet</option>
+          <option>Therapeutic exercise</option>
+          <option>Session activity</option>
+          <option>Group workshop activity</option>
+          <option>Home practice resource</option>
+        </select>
+
+        <label for="population">Target population</label>
+        <select id="population" required>
+          <option value="">Select a population</option>
+          <option>Adults</option>
+          <option>Adolescents</option>
+          <option>Children</option>
+          <option>Couples</option>
+          <option>Parents and families</option>
+          <option>Groups</option>
+        </select>
+
+        <label for="topic">Psychological topic</label>
+        <input id="topic" required placeholder="e.g. Emotional regulation">
+
+        <label for="approach">Psychological approach</label>
+        <select id="approach">
+          <option>Evidence-informed integrative</option>
+          <option>Cognitive Behavioural Therapy (CBT)</option>
+          <option>Acceptance and Commitment Therapy (ACT)</option>
+          <option>DBT-informed skills</option>
+          <option>Psychoeducation</option>
+          <option>Positive psychology</option>
+        </select>
+
+        <label for="objective">Main objective</label>
+        <textarea id="objective" placeholder="What should this resource help achieve?"></textarea>
+
+        <label for="length">Preferred length</label>
+        <select id="length">
+          <option>1 page</option>
+          <option>2–3 pages</option>
+          <option>3–5 pages</option>
+          <option>Detailed resource</option>
+        </select>
+
+        <button type="submit">PREPARE RESOURCE REQUEST</button>
+      </form>
+
+      <p class="note">
+        This is an early prototype. Generated materials will require
+        professional review and adaptation. It does not provide
+        diagnosis or automated clinical decisions.
+      </p>
+    </section>
+  </main>
+
+  <footer>AVÉRA AI · INTELLIGENCE FOR HUMAN FLOURISHING</footer>
+
+  <script>
+    document.getElementById('resourceForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const data = {
+        resource: document.getElementById('resource').value,
+        population: document.getElementById('population').value,
+        topic: document.getElementById('topic').value,
+        approach: document.getElementById('approach').value,
+        objective: document.getElementById('objective').value,
+        length: document.getElementById('length').value
+      };
+
+      const prompt = `Prepare an original psychological resource draft for professional review.
+Resource type: ${data.resource}
+Target population: ${data.population}
+Topic: ${data.topic}
+Approach: ${data.approach}
+Objective: ${data.objective || 'Not specified'}
+Length: ${data.length}
+
+Include clear, evidence-informed content and practical activities where appropriate.
+Do not diagnose, make clinical decisions, or invent scientific references.
+Flag areas requiring professional judgement.`;
+
+      const output = document.createElement('div');
+      output.style.cssText = 'margin-top:24px;padding:20px;background:#F5EFE5;line-height:1.7;';
+      output.innerHTML = '<strong>Your resource request is ready.</strong><p>Copy this brief into an AI assistant to prepare a draft:</p>';
+
+      const text = document.createElement('textarea');
+      text.value = prompt;
+      text.style.cssText = 'width:100%;min-height:190px;padding:12px;';
+      text.readOnly = true;
+      output.appendChild(text);
+
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.textContent = 'COPY RESOURCE REQUEST';
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(prompt);
+          copy.textContent = 'COPIED';
+        } catch {
+          text.select();
+          copy.textContent = 'SELECT AND COPY THE TEXT';
+        }
+      };
+      output.appendChild(copy);
+
+      document.getElementById('resourceForm').after(output);
+      output.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  </script>
+</body>
+</html>
