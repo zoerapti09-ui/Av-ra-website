@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#F5EFE5">
   <title>Resource Creator | AVÉRA AI</title>
-  <meta name="description" content="Create thoughtful, evidence-informed psychological resources with AVÉRA AI.">
+  <meta name="description" content="Create thoughtful psychological, academic and professional resources with AVÉRA AI.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@
       font-size: 13px;
     }
     main {
-      max-width: 850px;
+      max-width: 900px;
       margin: 65px auto;
       padding: 0 24px;
     }
@@ -62,7 +62,7 @@
       margin: 17px 0;
     }
     .intro {
-      max-width: 620px;
+      max-width: 680px;
       line-height: 1.8;
       color: #756660;
       font-size: 15px;
@@ -72,6 +72,13 @@
       padding: 38px;
       background: var(--white);
       border: 1px solid rgba(101,43,50,.12);
+    }
+    .section-heading {
+      margin-top: 30px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(101,43,50,.14);
+      color: var(--burgundy);
+      font: 500 23px 'Playfair Display', serif;
     }
     label {
       display: block;
@@ -88,7 +95,7 @@
       font: 14px 'DM Sans', sans-serif;
       border-radius: 0;
     }
-    textarea { min-height: 100px; resize: vertical; }
+    textarea { min-height: 110px; resize: vertical; }
     select:focus, input:focus, textarea:focus {
       outline: 2px solid var(--rose);
       outline-offset: 2px;
@@ -134,66 +141,150 @@
     <div class="eyebrow">AVÉRA Professional Workspace</div>
     <h1>Psychological Resource Creator</h1>
     <p class="intro">
-      Thoughtfully create original psychological resources
-      to support professional practice, psychoeducation
-      and meaningful learning.
+      Create thoughtful psychological, academic and educational
+      materials for professional practice, university work,
+      research, teaching and workshops.
     </p>
 
     <section class="panel">
       <form id="resourceForm">
-        <label for="resource">What would you like to create?</label>
+
+        <div class="section-heading">01 · What would you like to create?</div>
+
+        <label for="resource">Type of material</label>
         <select id="resource" required>
-          <option value="">Select a resource type</option>
-          <option>Psychoeducational handout</option>
-          <option>Psychological worksheet</option>
-          <option>Therapeutic exercise</option>
-          <option>Session activity</option>
-          <option>Group workshop activity</option>
-          <option>Home practice resource</option>
+          <option value="">Select a material type</option>
+          <optgroup label="Psychological Resources">
+            <option>Psychoeducational handout</option>
+            <option>Psychological worksheet</option>
+            <option>Therapeutic exercise</option>
+            <option>Individual session activity</option>
+            <option>Group activity</option>
+            <option>Home practice resource</option>
+          </optgroup>
+          <optgroup label="Workshops and Training">
+            <option>Professional workshop</option>
+            <option>University workshop</option>
+            <option>Seminar</option>
+            <option>Training programme</option>
+            <option>Facilitator guide</option>
+            <option>Workshop participant materials</option>
+          </optgroup>
+          <optgroup label="Academic and University Work">
+            <option>University presentation</option>
+            <option>Academic lecture</option>
+            <option>Slide-by-slide presentation content</option>
+            <option>Speaker notes</option>
+            <option>Academic poster</option>
+            <option>Study guide</option>
+            <option>Academic essay outline</option>
+            <option>Research presentation</option>
+          </optgroup>
+          <optgroup label="Professional Materials">
+            <option>Professional handout</option>
+            <option>Educational guide</option>
+            <option>Information booklet</option>
+            <option>Professional training material</option>
+          </optgroup>
         </select>
 
-        <label for="population">Target population</label>
-        <select id="population" required>
-          <option value="">Select a population</option>
-          <option>Adults</option>
-          <option>Adolescents</option>
-          <option>Children</option>
-          <option>Couples</option>
-          <option>Parents and families</option>
-          <option>Groups</option>
-        </select>
+        <div class="section-heading">02 · Psychological framework</div>
 
-        <label for="topic">Psychological topic</label>
-        <input id="topic" required placeholder="e.g. Emotional regulation">
-
-        <label for="approach">Psychological approach</label>
+        <label for="approach">Theoretical approach</label>
         <select id="approach">
-          <option>Evidence-informed integrative</option>
+          <option>Evidence-informed integrative approach</option>
+          <option>Psychodynamic approach</option>
+          <option>Psychoanalytic approach</option>
           <option>Cognitive Behavioural Therapy (CBT)</option>
           <option>Acceptance and Commitment Therapy (ACT)</option>
-          <option>DBT-informed skills</option>
-          <option>Psychoeducation</option>
-          <option>Positive psychology</option>
+          <option>Dialectical Behaviour Therapy (DBT)</option>
+          <option>Systemic approach</option>
+          <option>Humanistic approach</option>
+          <option>Person-Centred approach</option>
+          <option>Existential approach</option>
+          <option>Positive Psychology</option>
+          <option>Mindfulness-based approaches</option>
+          <option>Developmental Psychology</option>
+          <option>Social Psychology</option>
+          <option>Neuropsychology</option>
+          <option>No specific theoretical approach</option>
         </select>
 
+        <label for="topic">Main psychological or academic topic</label>
+        <input id="topic" required placeholder="e.g. Attachment, anxiety, emotional regulation, personality">
+
+        <label for="framework">Specific theory, model or researcher (optional)</label>
+        <input id="framework" placeholder="e.g. Bowlby, Winnicott, Beck, Rogers">
+
+        <div class="section-heading">03 · Audience and context</div>
+
+        <label for="population">Target audience</label>
+        <select id="population" required>
+          <option value="">Select an audience</option>
+          <option>Children</option>
+          <option>Adolescents</option>
+          <option>Adults</option>
+          <option>Couples</option>
+          <option>Parents and families</option>
+          <option>University students</option>
+          <option>Psychology students</option>
+          <option>Mental health professionals</option>
+          <option>Academic audience</option>
+          <option>General audience</option>
+          <option>Mixed group</option>
+        </select>
+
+        <label for="context">Where will this material be used?</label>
+        <select id="context">
+          <option>Clinical or professional setting</option>
+          <option>University classroom</option>
+          <option>Academic conference</option>
+          <option>Professional workshop</option>
+          <option>Educational seminar</option>
+          <option>Research environment</option>
+          <option>Independent study</option>
+          <option>Community setting</option>
+          <option>Other</option>
+        </select>
+
+        <div class="section-heading">04 · Content and format</div>
+
         <label for="objective">Main objective</label>
-        <textarea id="objective" placeholder="What should this resource help achieve?"></textarea>
+        <textarea id="objective" placeholder="Describe what the material should communicate, teach or help achieve."></textarea>
 
         <label for="length">Preferred length</label>
         <select id="length">
           <option>1 page</option>
           <option>2–3 pages</option>
           <option>3–5 pages</option>
-          <option>Detailed resource</option>
+          <option>5–10 pages</option>
+          <option>10–15 slides</option>
+          <option>15–20 slides</option>
+          <option>20–30 slides</option>
+          <option>Detailed resource — choose appropriate length</option>
         </select>
+
+        <label for="style">Preferred writing style</label>
+        <select id="style">
+          <option>Professional and academic</option>
+          <option>Clear and accessible</option>
+          <option>Warm and psychoeducational</option>
+          <option>Research-focused and technical</option>
+          <option>Interactive and engaging</option>
+        </select>
+
+        <label for="additional">Additional instructions (optional)</label>
+        <textarea id="additional" placeholder="Add any specific requirements, topics, references or formatting preferences."></textarea>
 
         <button type="submit">PREPARE RESOURCE REQUEST</button>
       </form>
 
       <p class="note">
-        This is an early prototype. Generated materials will require
-        professional review and adaptation. It does not provide
-        diagnosis or automated clinical decisions.
+        AVÉRA AI supports professional and educational work.
+        All generated materials require appropriate professional
+        review. The tool does not provide diagnoses or automated
+        clinical decisions. Academic references must be verified
+        before use.
       </p>
     </section>
   </main>
@@ -204,34 +295,57 @@
     document.getElementById('resourceForm').addEventListener('submit', function(event) {
       event.preventDefault();
 
-      const data = {
-        resource: document.getElementById('resource').value,
-        population: document.getElementById('population').value,
-        topic: document.getElementById('topic').value,
-        approach: document.getElementById('approach').value,
-        objective: document.getElementById('objective').value,
-        length: document.getElementById('length').value
-      };
+      const fields = [
+        ['Material type', 'resource'],
+        ['Theoretical approach', 'approach'],
+        ['Topic', 'topic'],
+        ['Theory or researcher', 'framework'],
+        ['Target audience', 'population'],
+        ['Context', 'context'],
+        ['Objective', 'objective'],
+        ['Length', 'length'],
+        ['Writing style', 'style'],
+        ['Additional instructions', 'additional']
+      ];
 
-      const prompt = `Prepare an original psychological resource draft for professional review.
-Resource type: ${data.resource}
-Target population: ${data.population}
-Topic: ${data.topic}
-Approach: ${data.approach}
-Objective: ${data.objective || 'Not specified'}
-Length: ${data.length}
+      const details = fields.map(([label, id]) => {
+        return `${label}: ${document.getElementById(id).value || 'Not specified'}`;
+      }).join('\n');
 
-Include clear, evidence-informed content and practical activities where appropriate.
-Do not diagnose, make clinical decisions, or invent scientific references.
-Flag areas requiring professional judgement.`;
+      const prompt = `Prepare an original, high-quality psychological or academic resource for professional review.
+
+${details}
+
+Requirements:
+- Follow the selected theoretical approach accurately.
+- Use clear, structured and appropriate professional language.
+- Distinguish established evidence from theoretical interpretation.
+- Do not invent scientific references, quotations or research findings.
+- Include practical examples or activities when relevant.
+- For presentations, organise the content slide by slide and include speaker notes when appropriate.
+- For workshops, include objectives, duration, materials, activities and facilitator guidance.
+- Flag information that requires professional judgement or reference verification.
+- Do not diagnose or make automated clinical decisions.`;
+
+      const old = document.getElementById('resourceOutput');
+      if (old) old.remove();
 
       const output = document.createElement('div');
-      output.style.cssText = 'margin-top:24px;padding:20px;background:#F5EFE5;line-height:1.7;';
-      output.innerHTML = '<strong>Your resource request is ready.</strong><p>Copy this brief into an AI assistant to prepare a draft:</p>';
+      output.id = 'resourceOutput';
+      output.style.cssText = 'margin-top:30px;padding:24px;background:#F5EFE5;line-height:1.7;';
+      
+      const heading = document.createElement('h2');
+      heading.textContent = 'Your resource brief is ready';
+      heading.style.cssText = "font:400 27px 'Playfair Display',serif;color:#652B32;";
+      output.appendChild(heading);
+
+      const description = document.createElement('p');
+      description.textContent = 'Copy this brief into an AI assistant to prepare your first draft.';
+      output.appendChild(description);
 
       const text = document.createElement('textarea');
       text.value = prompt;
-      text.style.cssText = 'width:100%;min-height:190px;padding:12px;';
+      text.style.cssText = 'width:100%;min-height:260px;padding:14px;';
       text.readOnly = true;
       output.appendChild(text);
 
@@ -241,7 +355,7 @@ Flag areas requiring professional judgement.`;
       copy.onclick = async () => {
         try {
           await navigator.clipboard.writeText(prompt);
-          copy.textContent = 'COPIED';
+          copy.textContent = 'COPIED SUCCESSFULLY';
         } catch {
           text.select();
           copy.textContent = 'SELECT AND COPY THE TEXT';
